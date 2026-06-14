@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lexend:wght@600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Lexend", sans-serif;
+
+  --color-surface-obsidian: #0A0A0A;
+  --color-surface-dim: #151310;
+  --color-surface-bright: #3b3935;
+  --color-primary-gold: #e5d4a4;
+  --color-primary-container: #c8b88a;
+  --color-on-primary-container: #544824;
+  --color-on-surface-variant: #cdc6b7;
+  --color-outline-variant: #4b463c;
+
+  --radius-lg: 0.5rem;
+  --radius-xl: 1rem;
+  --radius-xxl: 1.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-surface-obsidian text-white font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline tracking-tight;
+  }
+}
+
+.ai-glow {
+  background: linear-gradient(135deg, #c8b88a 0%, #FFFFFF 100%);
+  opacity: 0.05;
+}
+
+.glass-card {
+  @apply bg-surface-dim/40 backdrop-blur-md border border-outline-variant/30;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
